@@ -162,12 +162,14 @@ const[a,b,id,n,t,art,q]=s,e=encodeURIComponent(q);return `<article class="st" da
 const show=(el,src)=>{el.querySelector('.fr.on .play')?.click();const i=new Image;i.alt='Ảnh check-in của bạn';i.src=src;el.querySelector('.im').replaceChildren(i);el.querySelector('u').textContent='Đổi ảnh'};
 const count=()=>{const c=[...document.querySelectorAll('.st input[type=checkbox]')];$('cnt').textContent=`Đã check-in ${c.filter(x=>x.checked).length}/${c.length} điểm.`};
 const now=()=>{const d=new Date(Date.now()+324e5),on=d.toISOString().startsWith('2026-12-31'),m=d.getUTCHours()*60+d.getUTCMinutes();document.querySelectorAll('.st').forEach(e=>e.classList.toggle('now',on&&m>=e.dataset.a&&m<e.dataset.b))};
-const tiktok=b=>b.onclick=()=>{const r=b.parentNode,on=r.classList.toggle('on');b.setAttribute('aria-label',(on?'Đóng video ':'Phát video ')+b.dataset.n);if(!on)return r.querySelector('iframe').remove();const f=document.createElement('iframe');f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.allowFullscreen=true;f.title='Video TikTok: '+b.dataset.n;f.src=`https://www.tiktok.com/player/v1/${b.dataset.v}?autoplay=1&loop=1`;r.append(f);
-// Bật tiếng khi trình phát sẵn sàng; nếu bị chặn thì phát tắt tiếng
-let on1=false;const say=type=>f.contentWindow?.postMessage({type,'x-tiktok-player':true},'https://www.tiktok.com');
+const tiktok=b=>b.onclick=()=>{const r=b.parentNode,on=r.classList.toggle('on');b.setAttribute('aria-label',(on?'Đóng video ':'Phát video ')+b.dataset.n);if(!on)return r.querySelector('iframe').remove();const f=document.createElement('iframe');f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.allowFullscreen=true;f.title='Video TikTok: '+b.dataset.n;f.src=`https://www.tiktok.com/player/v1/${b.dataset.v}?autoplay=0&loop=1`;r.append(f);
+// autoplay=1 làm TikTok ép tắt tiếng, nên trang tự gửi lệnh bật tiếng và phát. Bị trình duyệt chặn thì phát tắt tiếng.
+let going=false,quiet=false;const say=type=>f.contentWindow?.postMessage({type,'x-tiktok-player':true},'https://www.tiktok.com');
+const hush=()=>{if(going||quiet||!f.isConnected)return;quiet=true;say('mute');say('play')};
 const hear=e=>{if(!f.isConnected)return removeEventListener('message',hear);if(e.source!==f.contentWindow||e.origin!=='https://www.tiktok.com')return;const m=e.data||{};
-if(m.type==='onStateChange'&&(m.value===1||m.value===3))on1=true;
-if(m.type==='onPlayerReady'){say('unMute');say('play');setTimeout(()=>{if(!on1&&f.isConnected){say('mute');say('play')}},2500)}};addEventListener('message',hear)};
+if(m.type==='onPlayerReady'){say('unMute');say('play');setTimeout(hush,8000)}
+if(m.type==='onStateChange'&&m.value===1&&!going){going=true;if(!quiet)say('unMute')}
+if(m.type==='onPlayerError'&&[3001,3002].includes(m.value?.errorCode))hush()};addEventListener('message',hear)};
 const draw=()=>{const w=plan==='wet';$('pd').setAttribute('aria-pressed',!w);$('pr').setAttribute('aria-pressed',w);
 $('why').textContent=w?'Chụp biển lúc còn khô, bỏ hang Iwaya và hoàng hôn, tới Yokohama từ chiều.':'Có hang Iwaya và hoàng hôn trên tháp. Đi bộ và leo bậc thang nhiều hơn.';
 $('days').innerHTML=[['sang','Sáng ở Kamakura',am],['bien','Ra biển và đảo Enoshima',w?wet:dry],['dem','Đêm cuối năm ở Yokohama',pm]].map(([c,t,l])=>`<section class="part ${c}"><div class="in"><h3 class="p">${t}</h3><div class="stops">${l.map(item).join('')}</div></div></section>`).join('');
