@@ -2,7 +2,7 @@
 <html lang="vi"><head><meta charset="utf-8">
 <title>Giao thừa ở Shonan</title>
 <meta name="claude:search" content="Lịch trình một ngày 31/12/2026 từ Urawa đi Kamakura, Enoshima và xem pháo hoa ở cảng Yokohama. Người xem chọn lịch trời khô hoặc lịch mưa chiều, đánh dấu điểm đã tới, gắn ảnh check-in của mình, mở bản đồ và ảnh thật từng nơi. Trang minh hoạ tàu Enoden bên biển, màu chuyển từ sáng sang đêm. Còn gọi là travel itinerary, trip planner.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Be+Vietnam+Pro:wght@400;600;700&display=swap">
 <style>
 :root{color-scheme:light;--sky:#ffd9a0;--sea:#0f6e8c;--deep:#0a2f4a;--ink:#10273a;--red:#d92b2b;--sun:#ffc93c}
@@ -83,8 +83,27 @@ nav{display:flex;gap:20px;overflow-x:auto;font-weight:600}nav a{flex:none;paddin
 <style>.w{background:#dcecf0}.w ul{padding-left:20px;margin:0}.w li{margin:8px 0}footer{background:#081d33;color:#fff;padding:24px max(5vw,16px)}</style>
 <section class="band w" id="tiet"><div class="in"><h2>Chiều 31 dễ có mưa</h2><div class="two">
 <div><p>Theo dự báo ngày 29/12, mưa ở Kanto bắt đầu từ chiều 31 và mạnh dần về đêm. Pháo hoa có thể bị huỷ. Xem lại vào tối 30 và sáng 31 trước khi ra ga.</p>
-<ul style="margin-top:12px"><li><a href="https://tenki.jp/forecast/3/17/4610/14204/1hour.html">Kamakura theo giờ (Tenki.jp)</a></li><li><a href="https://weathernews.jp/onebox/tenki/kanagawa/14104/">Cảng Yokohama (Weathernews)</a></li><li><a href="https://www.welcome.city.yokohama.jp/eventinfo/ev_detail.php?bid=yw11005">Thông tin pháo hoa</a>, điện thoại 045-663-7267</li><li><a href="https://www.chinatown.or.jp/information/2026_2027_holiday_schedule/">Giờ mở cửa phố Tàu</a></li></ul></div>
+<ul style="margin-top:12px"><li><a href="https://tenki.jp/forecast/3/17/4610/14204/1hour.html">Kamakura theo giờ (Tenki.jp)</a></li><li><a href="https://weathernews.jp/onebox/tenki/kanagawa/14104/">Cảng Yokohama (Weathernews)</a></li><li><a href="https://www.welcome.city.yokohama.jp/eventinfo/ev_detail.php?bid=yw11005">Thông tin pháo hoa</a>, điện thoại <a href="tel:+81456637267" style="white-space:nowrap">045-663-7267</a></li><li><a href="https://www.chinatown.or.jp/information/2026_2027_holiday_schedule/">Giờ mở cửa phố Tàu</a></li></ul></div>
 <div><p><b>Mang theo</b></p><ul><li>Suica nạp khoảng 5.000 yên và tiền mặt</li><li>Áo mưa, vì gió biển dễ lật ô</li><li>Áo gió, miếng dán giữ ấm</li><li>Sạc dự phòng, chân máy nhỏ</li><li>Giày đi bộ êm</li></ul></div></div></div></section>
+<style>
+/* Máy tính bảng, điện thoại xoay ngang */
+@media(min-width:480px) and (max-width:1000px){.ks{grid-template-columns:1fr 1fr}}
+@media(max-width:1000px){.w li a{display:inline-flex;align-items:center;min-height:44px}.w ul:has(a) li{margin:0}}
+/* Điện thoại */
+@media(max-width:679px){
+body{padding-bottom:calc(56px + env(safe-area-inset-bottom))}
+nav{position:fixed;z-index:10;inset:auto 0 0;gap:0;justify-content:space-around;overflow:visible;background:var(--deep);color:#fff;padding:0 4px env(safe-area-inset-bottom);font-size:14px;box-shadow:0 -1px 0 #ffffff40}
+nav a{display:flex;align-items:center;min-height:56px;padding:0 6px;text-decoration:none;white-space:nowrap}
+nav a:focus-visible{outline-color:var(--sun);outline-offset:-4px}
+.hero h1{font-size:clamp(24px,6.5vw,40px);margin-top:4px}h2{font-size:clamp(23px,6vw,34px)}
+.hero svg{height:clamp(210px,58vw,340px)}
+.sw{display:grid;grid-template-columns:1fr 1fr}.sw button{justify-content:center;text-align:center;min-height:56px;padding:8px}
+.part h3.p{font-size:clamp(21px,5.6vw,30px);margin-bottom:18px}
+.stops{gap:28px}.mv{grid-template-columns:48px 1fr}
+.act{gap:2px 14px}
+.ks{gap:18px}}
+@media(max-width:479px){.ks>div{display:grid;grid-template-columns:104px 1fr;gap:12px;align-items:start}.ks b{font-size:29px;margin:0}}
+</style>
 <footer><div class="in">Giờ tàu là ước lượng. Tra lại trên Google Maps với đúng ngày 31/12.</div></footer>
 
 <script>{
@@ -139,7 +158,7 @@ const min=t=>{const[a,b]=t.split(':');return a*60+ +b};
 // id điểm: phần sau tiktok.com/ của link video
 const TT={hachi:'@diepnh2710/photo/7715044614654184710'};
 const item=s=>{if(s.length===2)return `<div class="mv"><b>${s[0]}</b><span>${s[1]}</span></div>`;
-const[a,b,id,n,t,art,q]=s,e=encodeURIComponent(q);return `<article class="st" data-a="${min(a)}" data-b="${min(b)}" data-id="${id}"><div class="pic"><div class="fr">${TT[id]?`<button class="play" data-v="${TT[id].split('/').pop()}" data-n="${n}" aria-label="Phát video ${n}"><span aria-hidden="true">×</span></button>`:''}<div class="im">${A[art]()}</div></div><label><span class="ms">Khung ảnh của bạn</span><u>Gắn ảnh</u><input type="file" accept="image/*" id="f-${id}" aria-label="Gắn ảnh cho ${n}"></label></div><div><p class="time">${a}–${b}</p><h4>${n}</h4><p>${t}</p><div class="act"><label><input type="checkbox" id="c-${id}">Đã check-in</label><a href="https://www.google.com/search?tbm=isch&q=${e}">Ảnh thật</a><a href="https://www.google.com/maps/search/?api=1&query=${e}">Bản đồ</a>${TT[id]?`<a href="https://www.tiktok.com/${TT[id]}" target="_blank" rel="noopener">Mở trong TikTok</a>`:''}</div></div></article>`};
+const[a,b,id,n,t,art,q]=s,e=encodeURIComponent(q);return `<article class="st" data-a="${min(a)}" data-b="${min(b)}" data-id="${id}"><div class="pic"><div class="fr">${TT[id]?`<button class="play" data-v="${TT[id].split('/').pop()}" data-n="${n}" aria-label="Phát video ${n}"><span aria-hidden="true">×</span></button>`:''}<div class="im">${A[art]()}</div></div><label><span class="ms">Khung ảnh của bạn</span><u>Gắn ảnh</u><input type="file" accept="image/*" id="f-${id}" aria-label="Gắn ảnh cho ${n}"></label></div><div><p class="time">${a}–${b}</p><h4>${n}</h4><p>${t}</p><div class="act"><label><input type="checkbox" id="c-${id}">Đã check-in</label><a href="https://www.google.com/search?tbm=isch&q=${e}">Ảnh thật</a><a href="https://www.google.com/maps/search/?api=1&query=${e}">Bản đồ</a>${TT[id]?`<a href="https://www.tiktok.com/${TT[id]}" target="_blank" rel="noopener" aria-label="Mở trong TikTok">TikTok</a>`:''}</div></div></article>`};
 const show=(el,src)=>{el.querySelector('.fr.on .play')?.click();const i=new Image;i.alt='Ảnh check-in của bạn';i.src=src;el.querySelector('.im').replaceChildren(i);el.querySelector('u').textContent='Đổi ảnh'};
 const count=()=>{const c=[...document.querySelectorAll('.st input[type=checkbox]')];$('cnt').textContent=`Đã check-in ${c.filter(x=>x.checked).length}/${c.length} điểm.`};
 const now=()=>{const d=new Date(Date.now()+324e5),on=d.toISOString().startsWith('2026-12-31'),m=d.getUTCHours()*60+d.getUTCMinutes();document.querySelectorAll('.st').forEach(e=>e.classList.toggle('now',on&&m>=e.dataset.a&&m<e.dataset.b))};
