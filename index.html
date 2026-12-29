@@ -156,7 +156,7 @@ const K='shonan31:',get=k=>{try{return localStorage.getItem(K+k)}catch{return nu
 let plan=get('plan')==='wet'?'wet':'dry';
 const min=t=>{const[a,b]=t.split(':');return a*60+ +b};
 // id điểm: phần sau tiktok.com/ của link video
-const TT={hachi:'@diepnh2710/photo/7715044614654184710',daibutsu:'@khoakada/video/7253659682932296961'};
+const TT={hachi:'@diepnh2710/photo/7715044614654184710',daibutsu:'@khoakada/video/7253659682932296961',hase:'@letaihop/video/7651197824587042064'};
 const item=s=>{if(s.length===2)return `<div class="mv"><b>${s[0]}</b><span>${s[1]}</span></div>`;
 const[a,b,id,n,t,art,q]=s,e=encodeURIComponent(q);return `<article class="st" data-a="${min(a)}" data-b="${min(b)}" data-id="${id}"><div class="pic"><div class="fr">${TT[id]?`<button class="play" data-v="${TT[id].split('/').pop()}" data-n="${n}" aria-label="Phát video ${n}"><span aria-hidden="true">×</span></button>`:''}<div class="im">${A[art]()}</div></div><label><span class="ms">Khung ảnh của bạn</span><u>Gắn ảnh</u><input type="file" accept="image/*" id="f-${id}" aria-label="Gắn ảnh cho ${n}"></label></div><div><p class="time">${a}–${b}</p><h4>${n}</h4><p>${t}</p><div class="act"><label><input type="checkbox" id="c-${id}">Đã check-in</label><a href="https://www.google.com/search?tbm=isch&q=${e}">Ảnh thật</a><a href="https://www.google.com/maps/search/?api=1&query=${e}">Bản đồ</a>${TT[id]?`<a href="https://www.tiktok.com/${TT[id]}" target="_blank" rel="noopener" aria-label="Mở trong TikTok">TikTok</a>`:''}</div></div></article>`};
 const show=(el,src)=>{el.querySelector('.fr.on .play')?.click();const i=new Image;i.alt='Ảnh check-in của bạn';i.src=src;el.querySelector('.im').replaceChildren(i);el.querySelector('u').textContent='Đổi ảnh'};
