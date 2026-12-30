@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8">
 <title>Giao thừa ở Shonan</title>
-<meta name="claude:search" content="Lịch trình một ngày 31/12/2026 từ Urawa đi Kamakura, Enoshima và xem pháo hoa ở cảng Yokohama. Người xem chọn lịch trời khô hoặc lịch mưa chiều, đánh dấu điểm đã tới, gắn ảnh check-in của mình, mở bản đồ và ảnh thật từng nơi. Trang minh hoạ tàu Enoden bên biển, màu chuyển từ sáng sang đêm. Còn gọi là travel itinerary, trip planner.">
+<meta name="claude:search" content="Lịch trình một ngày 31/12/2026 từ Urawa hoặc Hōshakuji đi Kamakura, Enoshima và xem pháo hoa ở cảng Yokohama. Mở trang ra chọn ga xuất phát, loại tàu, lịch đầy đủ hay tóm tắt. Người xem chọn lịch trời khô hoặc lịch mưa chiều, đánh dấu điểm đã tới, gắn ảnh check-in của mình, mở bản đồ và ảnh thật từng nơi. Trang minh hoạ tàu Enoden bên biển, màu chuyển từ sáng sang đêm. Còn gọi là travel itinerary, trip planner.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Be+Vietnam+Pro:wght@400;600;700&display=swap">
 <style>
@@ -24,9 +24,9 @@ nav{display:flex;gap:20px;overflow-x:auto;font-weight:600}nav a{flex:none;paddin
 @keyframes go{from{transform:translateX(-240px)}to{transform:none}}#train{animation:go 2.4s cubic-bezier(.2,.7,.2,1)}
 </style>
 <header class="hero"><div class="t"><div class="in">
-<nav aria-label="Mục trong trang"><a href="#lich">Lịch trình</a><a href="#luuy">Mốc cần nhớ</a><a href="#tien">Chi phí</a><a href="#tiet">Thời tiết</a></nav>
+<nav aria-label="Mục trong trang"><a href="#di">Đường đi</a><a href="#lich">Lịch trình</a><a href="#luuy">Mốc cần nhớ</a><a href="#tien">Chi phí</a><a href="#tiet">Thời tiết</a></nav>
 <h1>Kamakura, Enoshima và pháo hoa Yokohama</h1>
-<p>Thứ Năm 31/12/2026. Rời Urawa lúc 6:13, về tới nhà khoảng 22:30.</p></div></div>
+<p>Thứ Năm 31/12/2026. Hai ga xuất phát, hẹn nhau 9:00 ở ga Kamakura.</p></div></div>
 <svg viewBox="0 0 1200 480" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Tranh vẽ tàu Enoden chạy bên biển, phía sau là đảo Enoshima và núi Phú Sĩ">
 <defs><linearGradient id="hs" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffd9a0"/><stop offset="1" stop-color="#ff9e7a"/></linearGradient><linearGradient id="hw" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3f9fb0"/><stop offset="1" stop-color="#0f6e8c"/></linearGradient><linearGradient id="hf" x1="0" x2="1"><stop stop-color="#a77a9b"/><stop offset="1" stop-color="#8a6690"/></linearGradient></defs>
 <rect width="1200" height="260" fill="url(#hs)"/><circle cx="770" cy="150" r="46" fill="#fff3cf"/>
@@ -59,32 +59,48 @@ nav{display:flex;gap:20px;overflow-x:auto;font-weight:600}nav a{flex:none;paddin
 .sm{font-size:14px}@media(max-width:679px){.stops{grid-template-columns:minmax(0,1fr)}}
 @media(min-width:680px){.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:center}.wide h4{font-size:28px}.wide:has(.fr.on){align-items:start}}
 </style>
-<section class="band" id="lich" style="padding-bottom:28px"><div class="in"><h2>Chọn lịch theo trời</h2>
-<div class="sw"><button id="pd" aria-pressed="true">Trời khô: ngắm hoàng hôn</button><button id="pr" aria-pressed="false">Mưa từ chiều: ra biển sớm</button></div>
+<style>
+[hidden]{display:none!important}dialog{border:0;padding:0;margin:auto;width:min(560px,calc(100% - 24px));max-height:calc(100% - 24px);background:#fff;color:var(--ink);border-radius:10px;overflow:auto}dialog::backdrop{background:rgba(8,29,51,.82)}
+dialog>div{padding:24px}dialog h2{font-size:28px;margin-bottom:16px}.sg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sg button{display:grid;justify-items:center;padding:0;background:#fff;color:var(--ink);border:2px solid var(--ink);overflow:hidden;font:700 clamp(30px,9vw,44px)/1 "Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif}
+.sg button span{padding:28px 4px 22px}.sg button::after{content:"";width:100%;height:14px;background:#1f6b4a}
+.op{display:grid;gap:10px;margin-top:8px}.op button{display:grid;grid-template-columns:1fr auto;gap:2px 12px;text-align:left;background:#e2eff2;color:var(--ink);padding:14px;width:100%}.op small{grid-column:1/-1;font:400 14px/1.45 "Be Vietnam Pro",sans-serif}
+#pk{display:grid;gap:8px}#pk div{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;background:#ffe9a8;border-radius:6px;padding:10px 10px 10px 14px}#pk small{display:block;font-size:14px}#pk b.j{font-size:22px}#pk button{background:var(--ink);color:#fff}.rm{background:var(--sun);padding:12px 14px;border-radius:6px;margin-top:18px;font-size:15px}#wn{background:var(--red);color:#fff;padding:14px 16px;border-radius:6px;margin-bottom:18px;max-width:none}.lr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px 48px;margin-top:20px}.lr h3{font-size:20px}.lr .legs{margin:12px 0 14px 6px}#s2 h3,#s3 h3{font-size:19px;margin:20px 0 4px}#x{background:none;padding-inline:0;text-decoration:underline;margin-top:10px}
+.rt{background:var(--sun)}.rt .top{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-between;align-items:center}.rt button{background:var(--ink);color:#fff}
+.legs{list-style:none;margin:20px 0 14px;padding:0;border-left:6px solid #1f6b4a}.legs li{display:grid;grid-template-columns:60px 1fr;gap:12px;padding:7px 0 7px 18px;position:relative}.legs li::before{content:"";position:absolute;left:-12px;top:12px;width:10px;height:10px;border:4px solid #1f6b4a;border-radius:50%;background:#fff}.legs b{font-variant-numeric:tabular-nums}.legs li:last-child{font-weight:700}.legs li:last-child::before{border-color:var(--red)}
+</style>
+<dialog id="dl" aria-labelledby="dh"><div><h2 id="dh" tabindex="-1" style="outline:0">Bạn xuất phát từ ga nào?</h2>
+<div id="pk" hidden></div>
+<div class="sg" id="s1"><button id="gu" lang="ja" aria-label="浦和, Urawa"><span>浦和</span></button><button id="gh" lang="ja" aria-label="宝積寺, Hōshakuji"><span>宝積寺</span></button></div>
+<div id="s2" hidden><p class="rm">Nhà cách ga 30 phút đi bộ. Giờ rời nhà bên dưới đã cộng 30 phút này.</p><h3>Shinkansen</h3><div class="op"><button data-m="tokyo">Qua Tokyo<b>~5.700 ¥</b><small><b>Rời nhà 5:38</b>, lên tàu 6:08, tới Kamakura 8:31.</small></button><button data-m="omiya">Xuống Omiya, đổi tàu thường<b>~5.060 ¥</b><small><b>Rời nhà 5:38</b>, lên tàu 6:08, tới Kamakura 8:54. Đi chung tàu với người ở Urawa.</small></button></div>
+<h3>Tàu thường</h3><div class="op"><button data-m="local">Tàu thường cả chặng<b>~3.190 ¥</b><small><b>Rời nhà 4:56</b>, lên tàu 5:26, tới Kamakura 8:54. Đi chung tàu với người ở Urawa.</small></button></div></div>
+<div id="s3" hidden style="margin-top:16px"><div class="op"><button id="ks">Lịch tóm tắt<b id="kst"></b><small>Ít điểm, có giờ ngồi nghỉ. Không có pháo hoa và Yokohama.</small></button><button id="kf">Lịch đầy đủ<b id="kft"></b><small id="kfn"></small></button></div></div>
+<button id="x" hidden>Đóng, giữ lựa chọn cũ</button></div></dialog>
+<section class="band rt" id="di"><div class="in"><div class="top"><h2 id="rh"></h2><button id="ch">Đổi ga hoặc loại tàu</button></div><div class="lr"><div><h3>Đường đi</h3><ol class="legs" id="lg"></ol><p id="rn"></p></div><div><h3>Đường về</h3><ol class="legs" id="lb"></ol><p id="rb"></p></div></div></div></section>
+<section class="band" id="lich" style="padding-bottom:28px"><div class="in"><h2>Lịch trong ngày</h2><p id="wn" style="margin-top:16px" hidden></p>
+<div class="sw"><button id="k1">Lịch tóm tắt</button><button id="k2">Lịch đầy đủ</button></div><div class="sw" style="margin-top:0"><button id="pd" aria-pressed="true">Trời khô: ngắm hoàng hôn</button><button id="pr" aria-pressed="false">Mưa từ chiều: ra biển sớm</button></div>
 <p id="why" aria-live="polite"></p><p style="margin-top:8px"><b id="cnt"></b> <span class="sm">Hình là tranh vẽ. Bấm “Ảnh thật” để xem ảnh chụp, hoặc gắn ảnh của bạn vào khung. Ảnh chỉ lưu trên máy này.</span></p></div></section>
 <div id="days"></div>
 
 <style>.k{background:var(--sun)}.ks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:26px;margin-top:24px}.ks b{display:block;font:400 38px/1.1 "Dela Gothic One",sans-serif;margin-bottom:6px}</style>
-<section class="band k" id="luuy"><div class="in"><h2>Bốn mốc không được lỡ</h2><div class="ks">
-<div><b>14:00</b>Xem tin bắn hay huỷ pháo hoa. Tin lần hai có lúc 18:00.</div>
-<div><b>16:45</b>Với lịch trời khô, rời tháp Sea Candle, trễ nhất 17:00. Ra sau 17:00 phải trả thêm 500 yên.</div>
-<div><b>18:30</b>Có mặt ở cảng. Pháo hoa chỉ 19:00–19:05, không có lượt lúc 0h.</div>
-<div><b>21:15</b>Lên tàu về. Tuyến Minatomirai không chạy xuyên đêm.</div></div></div></section>
+<section class="band k" id="luuy"><div class="in"><h2>Các mốc không được lỡ</h2><div class="ks" id="ks4"></div></div></section>
 
 <style>
 .bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:10px 0}.bar i{grid-column:1/-1;height:14px;background:var(--sea)}.bar b{font-variant-numeric:tabular-nums}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:28px 56px;margin-top:20px}.big{font:400 clamp(40px,8vw,64px)/1 "Dela Gothic One",sans-serif;color:var(--red)}
 #n{font-size:16px;width:76px;min-height:44px;padding:8px;border:2px solid var(--ink);border-radius:6px;background:#fff;color:var(--ink)}
+#bars h3{display:flex;justify-content:space-between;gap:12px;font-size:19px;border-bottom:2px solid var(--ink);padding-bottom:6px;margin:0 0 4px}#bars h3:not(:first-child){margin-top:26px}#cmp .bar{padding:7px 0}#cmp .me{font-weight:700}#cmp .bar i{background:#a9ccd6}#cmp .me i{background:var(--red)}
 </style>
-<section class="band" id="tien"><div class="in"><h2 id="tt">Khoảng 11.560 yên mỗi người</h2><div class="two">
-<div><p class="big" id="sum">11.560 ¥</p><p style="margin:14px 0"><label for="n">Số người lớn </label><input id="n" type="number" min="1" max="20" value="1" inputmode="numeric"></p><p>Nên mang 15.000 yên mỗi người để dự phòng. Tiền ăn, chặng Fujisawa → Yokohama và tuyến Minatomirai là ước lượng.</p></div>
-<div id="bars"></div></div></div></section>
+<section class="band" id="tien"><div class="in"><h2>Chi phí của bạn</h2><p id="cw" style="margin-top:8px;font-weight:700"></p><div class="two">
+<div><p class="big" id="sum"></p><p id="one" aria-live="polite" style="margin-top:6px"></p><p style="margin:14px 0"><label for="n">Số người đi cùng cách này </label><input id="n" type="number" min="1" max="20" value="1" inputmode="numeric"></p><p id="br"></p>
+<h3 style="font-size:19px;margin:26px 0 4px">So với các cách khác, mỗi người</h3><div id="cmp"></div><button id="c2" style="background:var(--deep);color:#fff;margin-top:12px">Đổi ga hoặc loại tàu</button></div>
+<div id="bars"></div></div><p class="sm" style="margin-top:18px">Tiền ăn và phần lớn giá tàu là ước lượng.</p></div></section>
 
 <style>.w{background:#dcecf0}.w ul{padding-left:20px;margin:0}.w li{margin:8px 0}footer{background:#081d33;color:#fff;padding:24px max(5vw,16px)}</style>
 <section class="band w" id="tiet"><div class="in"><h2>Chiều 31 dễ có mưa</h2><div class="two">
 <div><p>Theo dự báo ngày 29/12, mưa ở Kanto bắt đầu từ chiều 31 và mạnh dần về đêm. Pháo hoa có thể bị huỷ. Xem lại vào tối 30 và sáng 31 trước khi ra ga.</p>
 <ul style="margin-top:12px"><li><a href="https://tenki.jp/forecast/3/17/4610/14204/1hour.html">Kamakura theo giờ (Tenki.jp)</a></li><li><a href="https://weathernews.jp/onebox/tenki/kanagawa/14104/">Cảng Yokohama (Weathernews)</a></li><li><a href="https://www.welcome.city.yokohama.jp/eventinfo/ev_detail.php?bid=yw11005">Thông tin pháo hoa</a>, điện thoại <a href="tel:+81456637267" style="white-space:nowrap">045-663-7267</a></li><li><a href="https://www.chinatown.or.jp/information/2026_2027_holiday_schedule/">Giờ mở cửa phố Tàu</a></li></ul></div>
-<div><p><b>Mang theo</b></p><ul><li>Suica nạp khoảng 5.000 yên và tiền mặt</li><li>Áo mưa, vì gió biển dễ lật ô</li><li>Áo gió, miếng dán giữ ấm</li><li>Sạc dự phòng, chân máy nhỏ</li><li>Giày đi bộ êm</li></ul></div></div></div></section>
+<div><p><b>Mang theo</b></p><ul><li id="su"></li><li>Áo mưa, vì gió biển dễ lật ô</li><li>Áo gió, miếng dán giữ ấm</li><li>Sạc dự phòng, chân máy nhỏ</li><li>Giày đi bộ êm</li></ul></div></div></div></section>
 <style>
 /* Máy tính bảng, điện thoại xoay ngang */
 @media(min-width:480px) and (max-width:1000px){.ks{grid-template-columns:1fr 1fr}}
@@ -93,7 +109,7 @@ nav{display:flex;gap:20px;overflow-x:auto;font-weight:600}nav a{flex:none;paddin
 @media(max-width:679px){
 body{padding-bottom:calc(56px + env(safe-area-inset-bottom))}
 nav{position:fixed;z-index:10;inset:auto 0 0;gap:0;justify-content:space-around;overflow:visible;background:var(--deep);color:#fff;padding:0 4px env(safe-area-inset-bottom);font-size:14px;box-shadow:0 -1px 0 #ffffff40}
-nav a{display:flex;align-items:center;min-height:56px;padding:0 6px;text-decoration:none;white-space:nowrap}
+nav a{flex:1 1 0;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.25;min-height:56px;padding:0 4px;text-decoration:none}
 nav a:focus-visible{outline-color:var(--sun);outline-offset:-4px}
 .hero h1{font-size:clamp(24px,6.5vw,40px);margin-top:4px}h2{font-size:clamp(23px,6vw,34px)}
 .hero svg{height:clamp(210px,58vw,340px)}
@@ -128,32 +144,68 @@ port:()=>S('#071629','#1b3a63',`${burst(130,74,58,'#ffc93c')}${burst(262,58,48,'
 gate:()=>S('#0a1a33','#40203f',`<path d="M0 120H110V260H0ZM290 100H400V260H290Z" fill="#2b1730"/><g fill="#ffc93c"><path d="M14 140h20v24h-20zM52 140h20v24h-20zM14 184h20v24h-20zM320 124h20v24h-20zM360 124h20v24h-20zM360 170h20v24h-20z"/></g><path d="M84 116h18v144h-18zM154 116h14v144h-14zM232 116h14v144h-14zM298 116h18v144h-18z" fill="#d92b2b"/><rect x="78" y="106" width="244" height="26" fill="#1c5f8a"/><path d="M78 118h244" stroke="#ffc93c" stroke-width="4"/>${roof(200,108,146,'#1f7a5c')}<rect x="150" y="54" width="100" height="22" fill="#d92b2b"/>${roof(200,58,84,'#1f7a5c')}<rect x="164" y="82" width="72" height="28" fill="#ffc93c"/><path d="M176 96h48" stroke="#8f2415" stroke-width="8"/><path d="M110 150h180" stroke="#222" stroke-width="2"/><g fill="#ff5a3c"><ellipse cx="128" cy="166" rx="11" ry="14"/><ellipse cx="200" cy="166" rx="11" ry="14"/><ellipse cx="272" cy="166" rx="11" ry="14"/></g>${pt(186,258,46)}${pt(214,258,42)}`)
 };
 // stop: [start,end,id,name,text,art,search]; move: [start,text]
-const am=[['6:13','Urawa → Kamakura. Tuyến Shonan-Shinjuku, đổi sang tuyến Yokosuka ở Ofuna. Tới khoảng 7:40.'],
-['7:50','8:35','hachi','Đền Tsurugaoka Hachimangu','Sáng sớm còn vắng. Chụp cổng torii đỏ và dãy bậc thang lên chính điện.','shrine','鶴岡八幡宮'],
-['8:45','Enoden: Kamakura → Hase. Mua vé ngày Noriori-kun 800 yên.'],
-['9:00','9:35','daibutsu','Đại Phật Kotoku-in','Mở từ 8:00, vé 300 yên. Lùi ra phía cổng để lấy trọn tượng.','buddha','鎌倉大仏 高徳院'],
-['9:45','10:35','hase','Chùa Hasedera','Vé 400 yên. Lên đài ngắm cảnh để chụp vịnh Kamakura, đừng quên chiếc đèn lồng đỏ ở cổng.','hase','鎌倉 長谷寺']];
-const dry=[['10:45','11:30','an','Ăn trưa quanh ga Hase','Thử cơm cá shirasu. Nhiều quán 11:00 mới mở, chưa có chỗ thì ra biển trước.','food','長谷 鎌倉 しらす丼'],
-['11:35','Enoden: Hase → Kamakura-Koko-mae. Đứng bên trái để thấy biển.'],
-['11:50','12:35','koko','Kamakura-Koko-mae','Chờ tàu Enoden chạy ngang trước biển. Đứng trên vỉa hè, đừng tràn xuống đường.','cross','鎌倉高校前 踏切'],
-['13:00','13:15','cau','Cầu Benten','Đi bộ ra đảo, biển ở hai bên. Trời quang thì núi Phú Sĩ nằm phía bên phải.','bridge','江の島弁天橋'],
-['13:15','14:15','naka','Phố Nakamise, đền Enoshima','Ăn vặt rồi lên đền. Đang trễ thì rút ngắn ở đây. Coi chừng diều hâu giật đồ ăn.','street','江島神社 仲見世通り'],
-['14:35','15:15','iwaya','Hang Iwaya','Hang sóng biển bào mòn, có đèn trang trí ở hang thứ hai. Vé 500 yên, mở đến 17:00. Nhiều bậc thang. Sóng to thì hang có thể đóng, khi đó lên tháp sớm.','cave','江の島岩屋'],
+const am=[['9:00','Gặp nhau ở ga Kamakura, cổng soát vé phía đông (東口).'],
+['9:05','9:40','hachi','Đền Tsurugaoka Hachimangu','Chụp cổng torii đỏ và dãy bậc thang lên chính điện.','shrine','鶴岡八幡宮'],
+['9:50','Enoden: Kamakura → Hase. Mua vé ngày Noriori-kun 800 yên.'],
+['10:10','10:40','daibutsu','Đại Phật Kotoku-in','Vé 300 yên. Lùi ra phía cổng để lấy trọn tượng.','buddha','鎌倉大仏 高徳院'],
+['10:50','11:25','hase','Chùa Hasedera','Vé 400 yên. Lên đài ngắm cảnh để chụp vịnh Kamakura, đừng quên chiếc đèn lồng đỏ ở cổng.','hase','鎌倉 長谷寺']];
+const dry=[['11:30','12:05','an','Ăn trưa quanh ga Hase','Thử cơm cá shirasu. Quán đông thì mua đồ ăn nhanh rồi ra biển trước.','food','長谷 鎌倉 しらす丼'],
+['12:10','Enoden: Hase → Kamakura-Koko-mae. Đứng bên trái để thấy biển.'],
+['12:20','12:50','koko','Kamakura-Koko-mae','Chờ tàu Enoden chạy ngang trước biển. Đứng trên vỉa hè, đừng tràn xuống đường.','cross','鎌倉高校前 踏切'],
+['13:15','13:25','cau','Cầu Benten','Đi bộ ra đảo, biển ở hai bên. Trời quang thì núi Phú Sĩ nằm phía bên phải.','bridge','江の島弁天橋'],
+['13:25','14:25','naka','Phố Nakamise, đền Enoshima','Ăn vặt rồi lên đền. Đang trễ thì rút ngắn ở đây. Coi chừng diều hâu giật đồ ăn.','street','江島神社 仲見世通り'],
+['14:45','15:15','iwaya','Hang Iwaya','Hang sóng biển bào mòn, có đèn trang trí ở hang thứ hai. Vé 500 yên, mở đến 17:00. Nhiều bậc thang. Sóng to thì hang có thể đóng, khi đó lên tháp sớm.','cave','江の島岩屋'],
 ['15:40','16:45','candle','Tháp Sea Candle','Combo tháp và thang cuốn 1.100 yên. Hoàng hôn khoảng 16:40.','tower','江の島シーキャンドル'],
-['16:45','Enoden → Fujisawa, JR → Yokohama, tuyến Minatomirai → Nihon-odori.']];
-const wet=[['10:45','Enoden: Hase → Kamakura-Koko-mae. Đứng bên trái để thấy biển.'],
-['11:00','11:30','koko','Kamakura-Koko-mae','Chụp trước khi mưa tới. Đứng trên vỉa hè, đừng tràn xuống đường.','cross','鎌倉高校前 踏切'],
-['11:55','12:10','cau','Cầu Benten','Đi bộ ra đảo, biển ở hai bên.','bridge','江の島弁天橋'],
-['12:30','13:30','candle','Tháp Sea Candle','Lên ngay khi tới đảo. Combo tháp và thang cuốn 1.100 yên.','tower','江の島シーキャンドル'],
-['13:30','14:45','naka','Ăn trưa, đền Enoshima','Ăn trên đảo rồi ghé đền. Lúc 14:00 xem tin pháo hoa.','street','江島神社 仲見世通り'],
-['14:45','Enoden → Fujisawa, JR → Yokohama, tuyến Minatomirai → Bashamichi.'],
-['16:30','18:00','gach','Kho Gạch Đỏ','Trú mưa, mua sắm và nghỉ chân. Kiểm tra giờ đóng cửa ngày 31.','port','横浜赤レンガ倉庫 夜景']];
-const pm=[['18:20','19:05','hoa','Pháo hoa cảng Yokohama','Đứng ở công viên Zo-no-Hana, nằm giữa hai điểm bắn. 19:00–19:05, miễn phí. Bị huỷ thì đi thẳng tới phố Tàu.','port','横浜ナイトフラワーズ 花火'],
-['19:25','20:30','toi','Ăn tối ở phố Tàu','Nên đặt bàn. Chen Mapo Tofu (四川陳麻婆) mở đến 1:00 sáng.','food','横浜中華街 四川陳麻婆'],
-['20:30','21:10','trung','Cổng Zenrin-mon, miếu Kanteibyo','Cổng và đèn lồng đẹp nhất khi trời tối. Miếu mở đến 3:00 sáng.','gate','横浜中華街 善隣門 関帝廟 夜'],
-['21:15','Motomachi-Chukagai → Yokohama → Urawa, tới nhà khoảng 22:30.']];
+['16:45','Đi bộ ra ga Katase-Enoshima. Odakyu → Fujisawa, JR → Yokohama, tuyến Minatomirai → Nihon-odori.']];
+const wet=[['11:30','Enoden: Hase → Kamakura-Koko-mae. Đứng bên trái để thấy biển.'],
+['11:40','12:05','koko','Kamakura-Koko-mae','Chụp trước khi mưa tới. Đứng trên vỉa hè, đừng tràn xuống đường.','cross','鎌倉高校前 踏切'],
+['12:30','12:40','cau','Cầu Benten','Đi bộ ra đảo, biển ở hai bên.','bridge','江の島弁天橋'],
+['13:00','13:50','candle','Tháp Sea Candle','Lên ngay khi tới đảo. Combo tháp và thang cuốn 1.100 yên.','tower','江の島シーキャンドル'],
+['13:50','14:50','naka','Ăn trưa, đền Enoshima','Ăn trên đảo rồi ghé đền. Lúc 14:00 xem tin pháo hoa.','street','江島神社 仲見世通り'],
+['14:50','Đi bộ ra ga Katase-Enoshima. Odakyu → Fujisawa, JR → Yokohama, tuyến Minatomirai → Motomachi-Chukagai.'],
+['16:30','18:00','toi','Ăn tối sớm ở phố Tàu','Vào quán trú mưa, chụp cổng Zenrin-mon lúc lên đèn. Nên đặt bàn.','gate','横浜中華街 善隣門 夜']];
+const hoa=['18:20','19:05','hoa','Pháo hoa cảng Yokohama','Đứng ở công viên Zo-no-Hana, nằm giữa hai điểm bắn. 19:00–19:05, miễn phí. Bị huỷ thì có thêm thời gian ở phố Tàu.','port','横浜ナイトフラワーズ 花火'];
+const R={
+urawa:{t:'Từ Urawa, tàu thường',out:['Urawa → Kamakura',1408],back:['Yokohama → Urawa',1034],
+legs:[['7:24','Urawa. Tuyến Shonan-Shinjuku, tàu đi Ofuna'],['8:39','Ofuna. Đổi sang tuyến Yokosuka'],['8:54','Kamakura']],
+note:'Muốn chắc hơn thì đi chuyến 7:10, tới Kamakura 8:44. Người đi từ Hōshakuji bằng tàu thường hoặc qua Omiya cũng ngồi chuyến 7:24, nên hẹn trước số toa.',
+go:'20:20',ve:'Yokohama → Urawa đi thẳng, tới khoảng 21:15. Chung chuyến với người về Hōshakuji bằng tàu thường. Muốn ở lại ăn tối thì sau đó vẫn còn tàu về Urawa.',m:'Rời ga Yokohama cùng người về Hōshakuji. Về Urawa vẫn còn nhiều chuyến muộn hơn.'},
+tokyo:{t:'Từ Hōshakuji, Shinkansen qua Tokyo',out:['Hōshakuji → Kamakura (Shinkansen)',5700],back:['Yokohama → Hōshakuji (Shinkansen)',5260],
+legs:[['5:38','Rời nhà, đi bộ 30 phút ra ga'],['6:08','Hōshakuji. Tàu thường'],['6:19','Utsunomiya. Lên Shinkansen Nasuno 254 lúc 6:27'],['7:20','Tokyo. Đổi tuyến Yokosuka lúc 7:36, sân ga ở sâu dưới lòng đất'],['8:31','Kamakura']],
+note:'Lỡ chuyến 7:36 vẫn còn chuyến 7:47, tới 8:44, và 7:59, tới 8:54. Từ 8:09 trở đi là trễ hẹn. Hết ghế đặt thì mua vé toa tự do, có thể phải đứng.',
+go:'20:58',ve:'Yokohama → Tokyo 21:28. Shinkansen Nasuno 275 lúc 21:48, tới Utsunomiya 22:40. Đổi tàu 22:51, tới Hōshakuji 23:03.',m:'Rời ga Yokohama, trễ nhất 21:12, để kịp Shinkansen 21:48 ở Tokyo. Nên mua vé Shinkansen trước.'},
+omiya:{t:'Từ Hōshakuji, Shinkansen tới Omiya',out:['Hōshakuji → Kamakura (qua Omiya)',5060],back:['Yokohama → Hōshakuji',2750],
+legs:[['5:38','Rời nhà, đi bộ 30 phút ra ga'],['6:08','Hōshakuji. Tàu thường'],['6:19','Utsunomiya. Lên Shinkansen Nasuno 254 lúc 6:27'],['6:55','Omiya. Đổi tuyến Shonan-Shinjuku lúc 7:19, tàu đi Ofuna'],['7:24','Urawa. Người đi từ Urawa lên cùng chuyến'],['8:39','Ofuna. Đổi sang tuyến Yokosuka'],['8:54','Kamakura']],
+note:'Có 24 phút đổi tàu ở Omiya. Kịp chuyến 7:04 thì tới Kamakura 8:44. Đừng để lỡ chuyến 7:19, vì chuyến sau tới trễ hẹn.'},
+local:{t:'Từ Hōshakuji, tàu thường',out:['Hōshakuji → Kamakura',3190],back:['Yokohama → Hōshakuji',2750],
+legs:[['4:56','Rời nhà, đi bộ 30 phút ra ga'],['5:26','Hōshakuji. Tàu thường'],['5:38','Utsunomiya. Đổi tuyến Shonan-Shinjuku lúc 5:58, tàu đi Ofuna'],['7:24','Urawa. Người đi từ Urawa lên cùng chuyến'],['8:39','Ofuna. Đổi sang tuyến Yokosuka'],['8:54','Kamakura']],
+note:'Lỡ chuyến 5:58 thì đi Shinkansen 6:27 từ Utsunomiya xuống Omiya, vẫn kịp lên lại chuyến này lúc 7:19.'}};
+for(const k of['omiya','local'])Object.assign(R[k],{go:'20:20',ve:'Yokohama → Utsunomiya đi thẳng, tới 22:42. Đổi tàu 22:51, tới Hōshakuji 23:03.',m:'Rời ga Yokohama. Đây là chuyến tàu thường cuối kịp về Hōshakuji. Lỡ thì đi chuyến 20:58, trễ nhất 21:12, tới Tokyo rồi lên Shinkansen 21:48, thêm khoảng 2.500 yên.'});
+const back=(m,k,w)=>{const h=m!=='urawa',end=(a,b)=>[[a,'Hōshakuji. Đi bộ 30 phút về nhà'],[b,'Về tới nhà']];
+if(k==='full')return !h?{l:[['20:20','Yokohama. Tàu đi thẳng'],['21:15','Urawa']],n:'Giờ tới là ước lượng. Muốn ở lại ăn tối thì vẫn còn tàu muộn hơn.'}:m==='tokyo'?{l:[['20:58','Yokohama. Tuyến Yokosuka'],['21:28','Tokyo. Lên Shinkansen Nasuno 275 lúc 21:48'],['22:40','Utsunomiya. Đổi tàu 22:51'],...end('23:03','23:33')],n:'Trễ nhất phải rời Yokohama lúc 21:12.'}:{l:[['20:20','Yokohama. Tàu đi thẳng'],['22:42','Utsunomiya. Đổi tàu 22:51'],...end('23:03','23:33')],n:'Lỡ chuyến 20:20 thì đi 20:58 tới Tokyo rồi lên Shinkansen 21:48, thêm khoảng 2.500 yên.'};
+if(!h)return w?{l:[['16:27','Fujisawa. Tàu đi thẳng'],['17:45','Urawa']],n:'Giờ tới là ước lượng.'}:{l:[['17:35','Fujisawa. Tàu đi thẳng'],['18:50','Urawa']],n:'Còn khoẻ thì xuống Yokohama lúc 17:59, xem pháo hoa 19:00 rồi về Urawa sau.'};
+if(m==='tokyo')return w?{l:[['16:27','Fujisawa'],['17:15','Tokyo. Lên Shinkansen Nasuno 265 lúc 17:36'],['18:28','Utsunomiya. Đổi tàu 18:51'],...end('19:03','19:33')],n:'Giờ tới Tokyo là ước lượng.'}:{l:[['17:20','Fujisawa'],['18:08','Tokyo. Lên Shinkansen Yamabiko 217 lúc 18:36'],['19:28','Utsunomiya. Đổi tàu 19:45'],...end('19:56','20:26')],n:'Giờ tới Tokyo là ước lượng. Lỡ chuyến 18:36 thì đi Nasuno 269 lúc 19:00, về tới nhà 21:00.'};
+return w?{l:[['16:27','Fujisawa. Tàu đi thẳng, ngồi nghỉ gần 3 tiếng'],['19:12','Utsunomiya. Đổi tàu 19:20'],...end('19:32','20:02')],n:'Lỡ chuyến 19:20 thì đi 19:45, về tới nhà 20:26.'}:{l:[['17:35','Fujisawa. Tàu đi thẳng, ngồi nghỉ gần 3 tiếng'],['20:16','Utsunomiya. Đổi tàu 20:40'],...end('20:52','21:22')],n:'Lỡ chuyến 17:35 thì đi 17:44 tới Tokyo, lên Shinkansen Nasuno 269 lúc 19:00, về tới nhà 21:00. Thêm khoảng 2.500 yên.'}};
+const homeAt=(m,k,w)=>back(m,k,w).l.at(-1)[0];
+const sAm=w=>[['9:00','Gặp nhau ở ga Kamakura, cổng soát vé phía đông (東口). Mua vé ngày Enoden 800 yên.'],['9:10','Enoden: Kamakura → Hase.'],
+['9:25',w?'10:00':'10:10','daibutsu','Đại Phật Kotoku-in','Vé 300 yên. Lùi ra phía cổng để lấy trọn tượng.','buddha','鎌倉大仏 高徳院'],
+[w?'10:10':'10:20',w?'10:55':'11:15','hase','Chùa Hasedera','Vé 400 yên. Lên đài ngắm cảnh để chụp vịnh Kamakura, có ghế ngồi nghỉ.','hase','鎌倉 長谷寺']];
+const sDry=[['11:20','12:20','an','Ăn trưa, nghỉ một tiếng','Ăn sớm ở quanh ga Hase để khỏi xếp hàng. Thử cơm cá shirasu.','food','長谷 鎌倉 しらす丼'],
+['12:30','Enoden: Hase → Kamakura-Koko-mae. Đứng bên trái để thấy biển.'],
+['12:40','13:20','koko','Kamakura-Koko-mae','Chờ tàu Enoden chạy ngang trước biển. Đứng trên vỉa hè, đừng tràn xuống đường.','cross','鎌倉高校前 踏切'],
+['13:45','14:45','naka','Phố Nakamise, đền Enoshima','Đi thang cuốn Escar lên cho đỡ mỏi chân. Coi chừng diều hâu giật đồ ăn.','street','江島神社 仲見世通り'],
+['14:55','15:55','candle','Tháp Sea Candle, ngồi cà phê','Combo tháp và thang cuốn 1.100 yên. Lên tháp rồi ngồi nghỉ trong vườn.','tower','江の島シーキャンドル'],
+['16:15','16:45','cau','Hoàng hôn ở cầu Benten','Mặt trời lặn khoảng 16:40. Trời quang thì thấy bóng núi Phú Sĩ, và ga ở ngay đầu cầu.','bridge','江の島弁天橋 夕日 富士山']];
+const sWet=[['11:00','Enoden: Hase → Kamakura-Koko-mae. Đứng bên trái để thấy biển.'],
+['11:10','11:35','koko','Kamakura-Koko-mae','Chụp trước khi mưa tới. Đứng trên vỉa hè, đừng tràn xuống đường.','cross','鎌倉高校前 踏切'],
+['12:20','13:05','candle','Tháp Sea Candle','Đi thang cuốn Escar lên thẳng tháp. Combo 1.100 yên.','tower','江の島シーキャンドル'],
+['13:10','15:10','naka','Ăn trưa, đền Enoshima','Có 2 tiếng, vào quán ngồi lâu cũng được rồi ghé đền trên đường xuống.','street','江島神社 仲見世通り']];
+const sPm=w=>{const b=back(mode,'short',w);return [[w?'15:15':'16:45','Đi bộ ra ga Katase-Enoshima, Odakyu → Fujisawa. Mua cơm hộp ở Fujisawa để ăn trên tàu.'],...b.l]};
+const pmOf=w=>{const x=R[mode],late=mode==='tokyo',v=[x.go,x.ve];
+if(w)return late?[hoa,['19:15','20:15','gach','Kho Gạch Đỏ','Chụp cảnh đêm bến cảng và vòng quay. Mưa to thì ra ga Yokohama luôn.','port','横浜赤レンガ倉庫 夜景'],['20:20','Nihon-odori → Yokohama. Có mặt trên sân ga trước 20:50.'],v]:[hoa,['19:15','Nihon-odori → Yokohama. Có mặt trên sân ga trước 20:15.'],v];
+return [hoa,late?['19:20','20:20','trung','Ăn tối ở phố Tàu','Có khoảng 1 tiếng. Chụp cổng Zenrin-mon rồi vào quán, nên đặt bàn trước.','gate','横浜中華街 善隣門 夜']:['19:20','19:45','trung','Phố Tàu: chụp cổng, mua mang về','Chỉ có khoảng 25 phút. Chụp cổng Zenrin-mon, mua bánh bao làm bữa tối. Đang trễ thì bỏ, ra thẳng ga Nihon-odori.','gate','横浜中華街 善隣門 夜'],[late?'20:25':'19:50',`Motomachi-Chukagai → Yokohama. Có mặt trên sân ga trước ${late?'20:50':'20:15'}.`],v]};
 const K='shonan31:',get=k=>{try{return localStorage.getItem(K+k)}catch{return null}},put=(k,v)=>{try{localStorage.setItem(K+k,v);return true}catch{return false}},mem={};
-let plan=get('plan')==='wet'?'wet':'dry';
+let plan=get('plan')==='wet'?'wet':'dry',saved=Object.hasOwn(R,get('mode')||'')?get('mode'):null,mode=saved||'urawa',kind=get('kind')||(saved==='urawa'?'full':'short');
 const min=t=>{const[a,b]=t.split(':');return a*60+ +b};
 // id điểm: phần sau tiktok.com/ của link video
 const TT={hachi:'@diepnh2710/photo/7715044614654184710',daibutsu:'@khoakada/video/7253659682932296961',hase:'@letaihop/video/7651197824587042064',koko:'@user234811612366/video/7481600395391945989'};
@@ -170,16 +222,44 @@ const hear=e=>{if(!f.isConnected)return removeEventListener('message',hear);if(e
 if(m.type==='onPlayerReady'){say('unMute');say('play');setTimeout(hush,8000)}
 if(m.type==='onStateChange'&&m.value===1&&!going){going=true;if(!quiet)say('unMute')}
 if(m.type==='onPlayerError'&&[3001,3002].includes(m.value?.errorCode))hush()};addEventListener('message',hear)};
-const draw=()=>{const w=plan==='wet';$('pd').setAttribute('aria-pressed',!w);$('pr').setAttribute('aria-pressed',w);
-$('why').textContent=w?'Chụp biển lúc còn khô, bỏ hang Iwaya và hoàng hôn, tới Yokohama từ chiều.':'Có hang Iwaya và hoàng hôn trên tháp. Đi bộ và leo bậc thang nhiều hơn.';
-$('days').innerHTML=[['sang','Sáng ở Kamakura',am],['bien','Ra biển và đảo Enoshima',w?wet:dry],['dem','Đêm cuối năm ở Yokohama',pm]].map(([c,t,l])=>`<section class="part ${c}"><div class="in"><h3 class="p">${t}</h3><div class="stops">${l.map(item).join('')}</div></div></section>`).join('');
+const draw=()=>{const w=plan==='wet',o=R[mode];$('rh').textContent=o.t;$('lg').innerHTML=o.legs.map(l=>`<li><b>${l[0]}</b><span>${l[1]}</span></li>`).join('');$('rn').textContent=o.note;
+const sh=kind==='short',bk=back(mode,kind,w),home=mode!=='urawa';$('lb').innerHTML=bk.l.map(l=>`<li><b>${l[0]}</b><span>${l[1]}</span></li>`).join('');$('rb').textContent=bk.n;
+$('k1').setAttribute('aria-pressed',sh);$('k2').setAttribute('aria-pressed',!sh);
+$('wn').hidden=!home||sh;$('wn').textContent='Lịch đầy đủ về tới nhà lúc 23:33, trễ hơn mốc 21:30 khoảng 2 tiếng. Muốn về đúng giờ thì chọn lịch tóm tắt.';
+const ms=sh?[...(home?[[o.legs[0][0],'Rời nhà, đi bộ 30 phút ra ga Hōshakuji.']]:[[o.legs[0][0],'Lên tàu ở Urawa.']]),[w?'15:15':'16:45','Rời đảo Enoshima ra ga Katase-Enoshima.'],[bk.l[0][0],'Lên tàu ở Fujisawa. '+(home?'Chuyến này quyết định giờ về nhà.':'')],home?[bk.l.at(-1)[0],'Về tới nhà, trước mốc 21:30.']:[bk.l.at(-1)[0],'Về tới Urawa.']]
+:[['14:00','Xem tin bắn hay huỷ pháo hoa. Tin lần hai có lúc 18:00.'],w?['14:50','Rời đảo Enoshima để kịp ăn tối ở phố Tàu.']:['16:45','Rời tháp Sea Candle, trễ nhất 17:00. Ra sau 17:00 phải trả thêm 500 yên.'],['18:30','Có mặt ở cảng. Pháo hoa chỉ 19:00–19:05, không có lượt lúc 0h.'],[o.go,o.m]];
+$('ks4').innerHTML=ms.map(m=>`<div><b>${m[0]}</b>${m[1]}</div>`).join('');$('pd').setAttribute('aria-pressed',!w);$('pr').setAttribute('aria-pressed',w);
+$('why').textContent=sh?(w?'Ra biển và lên tháp sớm, ngồi nghỉ lâu trong quán, về trước khi mưa to. Không có pháo hoa.':'Bỏ đền Hachimangu, hang Iwaya và Yokohama. Có hoàng hôn ở cầu Benten, không có pháo hoa.'):(w?'Chụp biển lúc còn khô, bỏ hang Iwaya và hoàng hôn, ăn tối ở phố Tàu trước pháo hoa.':'Có hang Iwaya và hoàng hôn trên tháp. Đi bộ và leo bậc thang nhiều hơn.');
+$('days').innerHTML=[['sang','Sáng ở Kamakura',sh?sAm(w):am],['bien','Ra biển và đảo Enoshima',sh?(w?sWet:sDry):w?wet:dry],['dem',sh?'Về nhà sớm':'Đêm cuối năm ở Yokohama',sh?sPm(w):pmOf(w)]].map(([c,t,l])=>`<section class="part ${c}"><div class="in"><h3 class="p">${t}</h3><div class="stops">${l.map(item).join('')}</div></div></section>`).join('');
 document.querySelectorAll('.play').forEach(tiktok);
 document.querySelectorAll('.st').forEach(el=>{const id=el.dataset.id,c=$('c-'+id),p=mem[id]||get('p-'+id);c.checked=get('c-'+id)==='1';if(p&&p.startsWith('data:image/'))show(el,p);
 c.onchange=()=>{put('c-'+id,c.checked?'1':'0');count()};
 $('f-'+id).onchange=async ev=>{const f=ev.target.files[0],ms=el.querySelector('.ms');if(!f)return;try{const b=await createImageBitmap(f),k=Math.min(1,900/Math.max(b.width,b.height)),v=document.createElement('canvas');v.width=b.width*k;v.height=b.height*k;v.getContext('2d').drawImage(b,0,0,v.width,v.height);const u=v.toDataURL('image/jpeg',.75);mem[id]=u;show(el,u);ms.textContent=put('p-'+id,u)?'Đã lưu trên máy này':'Chỉ giữ tới khi đóng trang';c.checked=true;put('c-'+id,'1');count()}catch{ms.textContent='Không mở được ảnh, thử JPG hoặc PNG'}}});let run=[];const end=()=>{if(run.length%2)run[0].classList.add('wide');run=[]};document.querySelectorAll('.stops').forEach(g=>{[...g.children].forEach(e=>e.matches('.st')?run.push(e):end());end()});count();now()};
 $('pd').onclick=()=>{plan='dry';put('plan',plan);draw();sum()};$('pr').onclick=()=>{plan='wet';put('plan',plan);draw();sum()};
-const cost=[['Ăn uống cả ngày',5100],['Urawa → Kamakura',1408],['Combo tháp và thang cuốn',1100],['Yokohama → Urawa',1034],['Vé ngày Enoden',800],['Hang Iwaya',500],['Fujisawa → Yokohama',460],['Tuyến Minatomirai, 2 lượt',460],['Hasedera',400],['Đại Phật',300]],f=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'.');
-const bars=()=>{$('bars').innerHTML=cost.filter(c=>plan==='dry'||c[0]!=='Hang Iwaya').map(([n,v])=>`<div class="bar"><span>${n}</span><b>${f(v)} ¥</b><i style="width:${v/51}%"></i></div>`).join('')};
-const sum=()=>{bars();const one=plan==='dry'?11560:11060;$('tt').textContent=`Khoảng ${f(one)} yên mỗi người`;const n=Math.max(1,Math.min(20,Math.floor(+$('n').value)||1));$('sum').textContent=f(one*n)+' ¥';put('n',n)};$('n').value=get('n')||1;$('n').oninput=sum;sum();
+const f=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'.'),tot=l=>l.reduce((a,c)=>a+c[1],0),r10=n=>Math.round(n/10)*10;
+const groups=m=>{const sh=kind==='short',fb={urawa:['Fujisawa → Urawa',1408],tokyo:['Fujisawa → Hōshakuji (Shinkansen)',5700]}[m]||['Fujisawa → Hōshakuji',3190];
+return [['Tàu xe',[R[m].out,...(sh?[fb]:[R[m].back,['Fujisawa → Yokohama',460],['Tuyến Minatomirai, 2 lượt',460]]),['Vé ngày Enoden',800],['Odakyu tới Fujisawa',200]]],
+['Vé tham quan',[['Combo tháp và thang cuốn',1100],...(!sh&&plan==='dry'?[['Hang Iwaya',500]]:[]),['Hasedera',400],['Đại Phật',300]]],
+['Ăn uống',[['Cả ngày',sh?4300:5100]]]]};
+const totOf=m=>r10(groups(m).reduce((a,g)=>a+tot(g[1]),0)),short={urawa:'Urawa, tàu thường',local:'Hōshakuji, tàu thường',omiya:'Hōshakuji, Shinkansen tới Omiya',tokyo:'Hōshakuji, Shinkansen qua Tokyo'};
+const row=(n,v,max,c='')=>`<div class="bar ${c}"><span>${n}</span><b>${f(v)} ¥</b><i style="width:${v/max*100}%"></i></div>`;
+const sum=()=>{const one=totOf(mode),n=Math.max(1,Math.min(20,Math.floor(+$('n').value)||1)),bring=Math.ceil((one+3000)/1000)*1000;
+$('cw').textContent=`${R[mode].t}. Lịch ${kind==='short'?'tóm tắt':'đầy đủ'}, ${plan==='dry'?'trời khô':'mưa từ chiều'}.`;$('sum').textContent=f(one*n)+' ¥';$('one').textContent=n>1?`${f(one)} yên mỗi người, ${n} người.`:'Cho một người lớn, đi và về trong ngày.';
+$('br').textContent=`Nên mang khoảng ${f(bring)} yên mỗi người để dự phòng.`;
+$('bars').innerHTML=groups(mode).map(([t,l])=>`<h3><span>${t}</span><span>${f(r10(tot(l)))} ¥</span></h3>${l.map(c=>row(c[0],c[1],5700)).join('')}`).join('');
+$('cmp').innerHTML=Object.keys(short).map(m=>row(short[m]+(m===mode?' (bạn chọn)':''),totOf(m),totOf('tokyo'),m===mode?'me':'')).join('');
+$('su').textContent={urawa:'Suica nạp khoảng 5.000 yên và tiền mặt',local:'Suica nạp khoảng 8.000 yên và tiền mặt',omiya:'Vé Shinkansen Utsunomiya → Omiya, Suica nạp khoảng 5.000 yên, tiền mặt',tokyo:'Vé Shinkansen cả hai chiều, Suica nạp khoảng 5.000 yên, tiền mặt'}[mode];put('n',n)};$('n').value=get('n')||1;$('n').oninput=sum;sum();
 draw();setInterval(now,60000);
+const dl=$('dl'),ops=[...document.querySelectorAll('.op button')];
+let pend=null;
+const view=(n,h)=>{$('s1').hidden=n!==1;$('s2').hidden=n!==2;$('s3').hidden=n!==3;$('dh').textContent=['Bạn xuất phát từ ga nào?','Bạn đi bằng tàu nào?','Bạn muốn lịch nào?'][n-1];
+const line=(t,d,go,lab)=>`<div><span>${t}${d?`<small>${d}</small>`:''}</span><button data-go="${go}" aria-label="Chọn lại ${lab}">Chọn lại</button></div>`,b=h&&n===3&&document.querySelector(`.op [data-m=${pend}]`);
+$('pk').hidden=n===1;$('pk').innerHTML=n===1?'':line(`<b class="j" lang="ja">${h?'宝積寺':'浦和'}</b>`,!h?'Tàu thường. Lên tàu 7:24, tới Kamakura 8:54.':'',1,'ga')+(b?line(`<b>${{tokyo:'Shinkansen qua Tokyo',omiya:'Shinkansen tới Omiya',local:'Tàu thường cả chặng'}[pend]}</b>`,b.querySelector('small').innerHTML,2,'tàu'):'');
+$('pk').querySelectorAll('button').forEach(x=>x.onclick=()=>{view(+x.dataset.go,h);$('dh').focus()});dl.scrollTop=0};
+const step3=m=>{pend=m;const h=m!=='urawa',w=plan==='wet';view(3,h);$('kst').textContent='Về '+(h?'tới nhà ':'Urawa ')+homeAt(m,'short',w);$('kft').textContent='Về '+(h?'tới nhà ':'Urawa ')+homeAt(m,'full',w);$('kfn').textContent=h?'Có pháo hoa và Yokohama, nhưng về trễ hơn mốc 21:30.':'Có pháo hoa và Yokohama. Người ở Hōshakuji đi cùng sẽ về nhà lúc 23:33.';$('dh').focus()};
+const open=()=>{pend=saved;view(1);$('x').hidden=!saved;dl.showModal()};
+const setK=k=>{kind=k;put('kind',k);draw();sum()},pick=k=>{mode=saved=pend;put('mode',mode);setK(k);dl.close()};
+$('gu').onclick=()=>step3('urawa');$('gh').onclick=()=>{view(2,true);$('dh').focus()};ops.forEach(b=>{if(b.dataset.m)b.onclick=()=>step3(b.dataset.m)});
+$('ks').onclick=()=>pick('short');$('kf').onclick=()=>pick('full');$('k1').onclick=()=>setK('short');$('k2').onclick=()=>setK('full');
+$('ch').onclick=$('c2').onclick=open;$('x').onclick=()=>dl.close();dl.addEventListener('cancel',e=>{if(!saved)e.preventDefault()});open();
 }</script></body></html>
